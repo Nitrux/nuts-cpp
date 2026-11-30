@@ -14,7 +14,7 @@ int main(int argc, char* argv[]) {
     app.setOrganizationName(QStringLiteral("Nitrux"));
     app.setOrganizationDomain(QStringLiteral("nxos.org"));
     app.setApplicationName(QStringLiteral("nuts-helper"));
-    app.setApplicationVersion(QStringLiteral("3.0.0"));
+    app.setApplicationVersion(QStringLiteral("3.0.4"));
 
     // Check if running as root
     if (getuid() != 0) {

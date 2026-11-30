@@ -37,7 +37,7 @@ int main(int argc, char* argv[]) {
     // 6. SETUP ABOUT DATA
     KAboutData about(QStringLiteral("nuts"),
                      i18n("Nitrux Update Tool System"),
-                     QStringLiteral("3.0.0"),
+                     QStringLiteral("3.0.4"),
                      i18n("A simple utility to update Nitrux."),
                      KAboutLicense::BSD_3_Clause,
                      i18n("© %1 Made by Nitrux | Built with MauiKit", QString::number(QDate::currentDate().year())),

@@ -24,7 +24,7 @@ int main(int argc, char* argv[])
     // app.exec() — all operations are synchronous.
     QCoreApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("nuts-agent"));
-    app.setApplicationVersion(QStringLiteral("3.0.0"));
+    app.setApplicationVersion(QStringLiteral("3.0.4"));
 
     if (::getuid() != 0) {
         std::cerr << "[NUTS-AGENT] ERROR: Must run as root\n";

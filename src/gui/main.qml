@@ -317,6 +317,25 @@ Maui.ApplicationWindow {
 
     Maui.InfoDialog {
         id: updateDialog
+        Component.onCompleted: {
+            standardButton(Dialog.Yes).text = qsTr("Update")
+            standardButton(Dialog.Yes).Maui.Controls.status = Maui.Controls.Positive
+            standardButton(Dialog.No).text = qsTr("Cancel")
+        }
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding {
+            target: updateDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + updateDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: updateDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         title: qsTr("System Update")
         message: debugMode
                 ? qsTr("[DEBUG]: Nitrux will reboot automatically after updating. Save any work before proceeding.\n\nContinue?")
@@ -334,6 +353,25 @@ Maui.ApplicationWindow {
 
     Maui.InfoDialog {
         id: rescueDialog
+        Component.onCompleted: {
+            standardButton(Dialog.Yes).text = qsTr("Rescue")
+            standardButton(Dialog.Yes).Maui.Controls.status = Maui.Controls.Negative
+            standardButton(Dialog.No).text = qsTr("Cancel")
+        }
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding {
+            target: rescueDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + rescueDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: rescueDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         title: qsTr("System Rescue")
         message: debugMode
                 ? qsTr("[DEBUG]: Rescuing will restore the backup of the XFS root partition.\n\nContinue?")
@@ -351,6 +389,21 @@ Maui.ApplicationWindow {
 
     Maui.InfoDialog {
         id: completionDialog
+        template.iconSource: success ? "emblem-success" : "emblem-information"
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding {
+            target: completionDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + completionDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: completionDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         property bool success: true
         property string dialogMessage: ""
         title: success ? qsTr("Success") : qsTr("Completed")
@@ -360,6 +413,21 @@ Maui.ApplicationWindow {
 
     Maui.InfoDialog {
         id: errorDialog
+        template.iconSource: "emblem-error"
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding {
+            target: errorDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + errorDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: errorDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         property string errorMessage: ""
         title: qsTr("Error")
         message: errorMessage
