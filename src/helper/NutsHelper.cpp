@@ -326,9 +326,9 @@ void NutsHelper::handleRescueOperation() {
     const QString rescueMarkerPath = QStringLiteral("/var/run/nuts-cpp-rescue-completed");
 
     // Check if running from Live session
-    Logger::instance().info("Checking for Live session (looking for /usr/bin/calamares)");
-    if (!QFile::exists(QStringLiteral("/usr/bin/calamares"))) {
-        Logger::instance().error("Not running from Live session - calamares not found");
+    Logger::instance().info("Checking for Live session (looking for /cdrom/casper/filesystem.squashfs)");
+    if (!QFile::exists(QStringLiteral("/cdrom/casper/filesystem.squashfs"))) {
+        Logger::instance().error("Not running from Live session - /cdrom/casper/filesystem.squashfs not found");
         emitOperationFailed(QStringLiteral("Rescue operation can only be run from a Live session"));
         return;
     }

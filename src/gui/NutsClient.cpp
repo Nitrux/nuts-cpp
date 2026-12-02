@@ -17,7 +17,7 @@ namespace Nuts {
 NutsClient::NutsClient(QObject* parent)
     : QObject(parent) {
     // Detect Live session (same check as in NutsHelper)
-    m_isLiveSession = QFile::exists(QStringLiteral("/usr/bin/calamares"));
+    m_isLiveSession = QFile::exists(QStringLiteral("/cdrom/casper/filesystem.squashfs"));
     connectToHelper();
 }
 
