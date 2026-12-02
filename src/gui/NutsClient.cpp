@@ -16,8 +16,10 @@ namespace Nuts {
 
 NutsClient::NutsClient(QObject* parent)
     : QObject(parent) {
-    // Detect Live session (same check as in NutsHelper)
-    m_isLiveSession = QFile::exists(QStringLiteral("/cdrom/casper/filesystem.squashfs"));
+    QFile commandLine(QStringLiteral("/proc/cmdline"));
+    m_isLiveSession = (commandLine.open(QIODevice::ReadOnly)
+        && commandLine.readAll().simplified().split(' ').contains(QByteArrayLiteral("boot=casper")))
+        || QFile::exists(QStringLiteral("/cdrom/casper/filesystem.squashfs"));
     connectToHelper();
 }
 
