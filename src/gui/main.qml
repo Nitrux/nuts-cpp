@@ -317,10 +317,20 @@ Maui.ApplicationWindow {
 
     Maui.InfoDialog {
         id: updateDialog
+        implicitWidth: Maui.Style.units.gridUnit * 22
+        template.label2.wrapMode: Text.Wrap
+        template.iconSource: "system-software-update"
+        template.iconSizeHint: 32
+        template.iconVisible: true
+        template.visible: true
+        Binding {
+            target: updateDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
         Component.onCompleted: {
-            standardButton(Dialog.Yes).text = qsTr("Update")
-            standardButton(Dialog.Yes).Maui.Controls.status = Maui.Controls.Positive
-            standardButton(Dialog.No).text = qsTr("Cancel")
+            standardButton(Dialog.Apply).text = qsTr("Update")
+            standardButton(Dialog.Apply).Maui.Controls.status = Maui.Controls.Positive
         }
         padding: 0
         spacing: Maui.Style.space.small
@@ -328,8 +338,13 @@ Maui.ApplicationWindow {
         height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         Binding {
             target: updateDialog.contentItem
+            property: "leftPadding"
+            value: updateDialog.footer.leftPadding
+        }
+        Binding {
+            target: updateDialog.contentItem
             property: "rightPadding"
-            value: Maui.Style.contentMargins + updateDialog.contentItem.effectiveScrollBarWidth
+            value: updateDialog.footer.rightPadding + updateDialog.contentItem.effectiveScrollBarWidth
         }
         Binding {
             target: updateDialog.footer
@@ -340,8 +355,9 @@ Maui.ApplicationWindow {
         message: debugMode
                 ? qsTr("[DEBUG]: Nitrux will reboot automatically after updating. Save any work before proceeding.\n\nContinue?")
                 : qsTr("Nitrux will reboot automatically after updating. Save any work before proceeding.\n\nContinue?")
-        standardButtons: Dialog.Yes | Dialog.No
-        onAccepted: {
+        standardButtons: Dialog.Apply | Dialog.Cancel
+        onApplied: {
+            close()
             if (debugMode) {
                 debugSimulatingUpdate = true
                 debugTimer.restart()
@@ -353,10 +369,20 @@ Maui.ApplicationWindow {
 
     Maui.InfoDialog {
         id: rescueDialog
+        implicitWidth: Maui.Style.units.gridUnit * 22
+        template.label2.wrapMode: Text.Wrap
+        template.iconSource: "drive-harddisk"
+        template.iconSizeHint: 32
+        template.iconVisible: true
+        template.visible: true
+        Binding {
+            target: rescueDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
         Component.onCompleted: {
-            standardButton(Dialog.Yes).text = qsTr("Rescue")
-            standardButton(Dialog.Yes).Maui.Controls.status = Maui.Controls.Negative
-            standardButton(Dialog.No).text = qsTr("Cancel")
+            standardButton(Dialog.Apply).text = qsTr("Rescue")
+            standardButton(Dialog.Apply).Maui.Controls.status = Maui.Controls.Negative
         }
         padding: 0
         spacing: Maui.Style.space.small
@@ -364,8 +390,13 @@ Maui.ApplicationWindow {
         height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         Binding {
             target: rescueDialog.contentItem
+            property: "leftPadding"
+            value: rescueDialog.footer.leftPadding
+        }
+        Binding {
+            target: rescueDialog.contentItem
             property: "rightPadding"
-            value: Maui.Style.contentMargins + rescueDialog.contentItem.effectiveScrollBarWidth
+            value: rescueDialog.footer.rightPadding + rescueDialog.contentItem.effectiveScrollBarWidth
         }
         Binding {
             target: rescueDialog.footer
@@ -376,8 +407,9 @@ Maui.ApplicationWindow {
         message: debugMode
                 ? qsTr("[DEBUG]: Rescuing will restore the backup of the XFS root partition.\n\nContinue?")
                 : qsTr("Rescuing will restore the backup of the XFS root partition.\n\nContinue?")
-        standardButtons: Dialog.Yes | Dialog.No
-        onAccepted: {
+        standardButtons: Dialog.Apply | Dialog.Cancel
+        onApplied: {
+            close()
             if (debugMode) {
                 debugSimulatingRescue = true
                 debugTimer.restart()
@@ -389,6 +421,11 @@ Maui.ApplicationWindow {
 
     Maui.InfoDialog {
         id: completionDialog
+        implicitWidth: Maui.Style.units.gridUnit * 22
+        template.label2.wrapMode: Text.Wrap
+        template.iconSizeHint: 32
+        template.iconVisible: true
+        template.visible: true
         template.iconSource: success ? "emblem-success" : "emblem-information"
         padding: 0
         spacing: Maui.Style.space.small
@@ -396,8 +433,13 @@ Maui.ApplicationWindow {
         height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         Binding {
             target: completionDialog.contentItem
+            property: "leftPadding"
+            value: completionDialog.footer.leftPadding
+        }
+        Binding {
+            target: completionDialog.contentItem
             property: "rightPadding"
-            value: Maui.Style.contentMargins + completionDialog.contentItem.effectiveScrollBarWidth
+            value: completionDialog.footer.rightPadding + completionDialog.contentItem.effectiveScrollBarWidth
         }
         Binding {
             target: completionDialog.footer
@@ -409,10 +451,16 @@ Maui.ApplicationWindow {
         title: success ? qsTr("Success") : qsTr("Completed")
         message: completionDialog.dialogMessage
         standardButtons: Dialog.Ok
+        Component.onCompleted: standardButton(Dialog.Ok).Maui.Controls.status = Maui.Controls.Normal
     }
 
     Maui.InfoDialog {
         id: errorDialog
+        implicitWidth: Maui.Style.units.gridUnit * 22
+        template.label2.wrapMode: Text.Wrap
+        template.iconSizeHint: 32
+        template.iconVisible: true
+        template.visible: true
         template.iconSource: "emblem-error"
         padding: 0
         spacing: Maui.Style.space.small
@@ -420,8 +468,13 @@ Maui.ApplicationWindow {
         height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         Binding {
             target: errorDialog.contentItem
+            property: "leftPadding"
+            value: errorDialog.footer.leftPadding
+        }
+        Binding {
+            target: errorDialog.contentItem
             property: "rightPadding"
-            value: Maui.Style.contentMargins + errorDialog.contentItem.effectiveScrollBarWidth
+            value: errorDialog.footer.rightPadding + errorDialog.contentItem.effectiveScrollBarWidth
         }
         Binding {
             target: errorDialog.footer
@@ -432,6 +485,7 @@ Maui.ApplicationWindow {
         title: qsTr("Error")
         message: errorMessage
         standardButtons: Dialog.Ok
+        Component.onCompleted: standardButton(Dialog.Ok).Maui.Controls.status = Maui.Controls.Normal
     }
 
     Connections {
