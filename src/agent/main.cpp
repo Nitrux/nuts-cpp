@@ -2,10 +2,12 @@
 // Copyright 2026 Nitrux Latinoamericana S.C. <hello@nxos.org>
 
 #include "NutsAgent.h"
+#include "../common/UpdateSelection.h"
 
 #include <QCoreApplication>
 #include <QFile>
 #include <QSettings>
+#include <QSysInfo>
 #include <iostream>
 #include <unistd.h>  // ::getuid()
 
@@ -46,6 +48,9 @@ int main(int argc, char* argv[])
 
     NutsAgent::AgentParams params;
     params.minTarget        = s.value("Agent/MINTARGET").toString();
+    params.architecture     = s.value("Agent/ARCHITECTURE").toString();
+    params.kernelVariant    = s.value("Agent/KERNEL_VARIANT").toString();
+    params.kernelRelease    = s.value("Agent/KERNEL_RELEASE").toString();
     params.otaChecksum      = s.value("Agent/OTA_CHECKSUM").toString();
     params.dpkgAppImageUrl  = s.value("Agent/DPKG_AI_URL").toString();
     params.dpkgAppImageSum  = s.value("Agent/DPKG_AI_SUM").toString();
@@ -57,6 +62,14 @@ int main(int argc, char* argv[])
     params.squashfsDir      = s.value("Agent/SQUASHFS_DIR").toString();
     params.efiDevice       = s.value("Agent/EFI_DEVICE").toString();
     params.hasNvidia        = s.value("Agent/HAS_NVIDIA", false).toBool();
+
+    const auto nativeArchitecture = NutsSelection::architecture(QSysInfo::currentCpuArchitecture().toStdString());
+    if (params.architecture.toStdString() != nativeArchitecture
+        || !NutsSelection::validTarget(nativeArchitecture, params.kernelVariant.toStdString())
+        || params.kernelRelease.isEmpty()) {
+        std::cerr << "[NUTS-AGENT] ERROR: Missing or incompatible architecture/kernel target\n";
+        return finishAgent(125);
+    }
 
     // Mirrors are stored pipe-delimited in a single INI value.
     const QString mirrorsStr = s.value("Agent/MIRRORS").toString();

@@ -2,6 +2,7 @@
 // Copyright 2026 Nitrux Latinoamericana S.C. <hello@nxos.org>
 
 #include "NutsAgent.h"
+#include "../common/UpdateSelection.h"
 
 #include <QDir>
 #include <QFile>
@@ -411,10 +412,21 @@ bool Agent::mountOTAPayload()
     return true;
 }
 
+bool Agent::validateExecutableArchitecture(const QString& path, bool allowScript)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)
+        || !NutsSelection::executableMatches(file.read(20).toStdString(), m_params.architecture.toStdString(), allowScript)) {
+        log("ERROR", QStringLiteral("Update executable %1 does not match architecture %2").arg(path, m_params.architecture));
+        return false;
+    }
+    return true;
+}
+
 bool Agent::prepareUpdateTools()
 {
-    const QString appImagePath = QStringLiteral("/tmp/dpkg-1.22.21-x86_64.AppImage");
-    const QString extractDir   = QStringLiteral("/tmp/pkgman-extracted");
+    const QString appImagePath = QStringLiteral("/tmp/dpkg-%1.AppImage").arg(m_params.architecture);
+    const QString extractDir   = QStringLiteral("/tmp/pkgman-extracted-%1").arg(m_params.architecture);
     const QString appRunPath   = extractDir  + QStringLiteral("/squashfs-root/AppRun");
 
     log("INFO", QStringLiteral("dpkg AppImage URL:  ") + m_params.dpkgAppImageUrl);
@@ -448,6 +460,8 @@ bool Agent::prepareUpdateTools()
             return false;
         }
         log("SUCCESS", "dpkg AppImage checksum OK.");
+        if (!validateExecutableArchitecture(appImagePath, false))
+            return false;
 
         exec(QStringLiteral("/usr/bin/chmod"), QStringList{QStringLiteral("+x"), appImagePath});
 
@@ -469,6 +483,8 @@ bool Agent::prepareUpdateTools()
         log("SUCCESS", "dpkg AppImage extracted. AppRun found.");
     }
 
+    if (!validateExecutableArchitecture(appRunPath, true))
+        return false;
     m_pkgManagerPath = appRunPath;
     log("INFO", QStringLiteral("Using dpkg tooling at: ") + m_pkgManagerPath);
 
@@ -590,6 +606,32 @@ bool Agent::performPackageUpdates()
         return true;
     }
 
+    std::vector<NutsSelection::Package> metadata;
+    for (const QString& deb : debs) {
+        QString control;
+        if (!exec("/usr/bin/dpkg-deb", QStringList{QStringLiteral("-f"), deb}, &control)) {
+            log("ERROR", QStringLiteral("Could not read package metadata: ") + deb);
+            return false;
+        }
+        NutsSelection::Package package;
+        if (!NutsSelection::readPackage(deb.toStdString(), control.toStdString(), package)) {
+            log("ERROR", QStringLiteral("Invalid package metadata: ") + deb);
+            return false;
+        }
+        metadata.push_back(std::move(package));
+    }
+    const auto selection = NutsSelection::selectPackages(metadata, m_params.architecture.toStdString(),
+        m_params.kernelVariant.toStdString(), m_params.kernelRelease.toStdString(), m_params.hasNvidia);
+    if (!selection.error.empty()) {
+        log("ERROR", QString::fromStdString(selection.error));
+        return false;
+    }
+    debs.clear();
+    for (const auto& package : selection.packages)
+        debs.append(QString::fromStdString(package.path));
+    log("INFO", QStringLiteral("Selected %1 packages for %2/%3")
+        .arg(debs.size()).arg(m_params.architecture, m_params.kernelVariant));
+
     // --- Phase 2: Unpack in batches of 120 ---
     log("INFO", "--- Phase 2: Unpacking packages ---");
 
@@ -649,14 +691,14 @@ bool Agent::performPackageUpdates()
         ::sleep(1);
     }
 
-    exec(QStringLiteral("/usr/bin/rm"), QStringList{QStringLiteral("-rf"), QStringLiteral("/tmp/pkgman-extracted")});
+    exec(QStringLiteral("/usr/bin/rm"), QStringList{QStringLiteral("-rf"), QStringLiteral("/tmp/pkgman-extracted-%1").arg(m_params.architecture)});
     log("SUCCESS", "Package updates applied successfully.");
     return true;
 }
 
 bool Agent::runCleanupCrew()
 {
-    const QString ccuPath = QStringLiteral("/tmp/nuts-cpp-ccu");
+    const QString ccuPath = QStringLiteral("/tmp/nuts-cpp-ccu-%1").arg(m_params.architecture);
 
     log("INFO", QStringLiteral("CCU URL:  ") + m_params.ccuUrl);
     log("INFO", QStringLiteral("CCU path: ") + ccuPath);
@@ -682,6 +724,8 @@ bool Agent::runCleanupCrew()
         return false;
     }
     log("SUCCESS", "Cleanup crew checksum OK.");
+    if (!validateExecutableArchitecture(ccuPath, true))
+        return false;
 
     exec(QStringLiteral("/usr/bin/chmod"), QStringList{QStringLiteral("+x"), ccuPath});
 

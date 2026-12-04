@@ -4,10 +4,12 @@
 #include "nuts/UpdateManager.h"
 #include "nuts/Logger.h"
 #include "nuts/Config.h"
+#include "../common/UpdateSelection.h"
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QSettings>
+#include <QSysInfo>
 #include <QUrl>
 #include <algorithm>
 #include <climits>
@@ -74,13 +76,29 @@ bool UpdateManager::parseQueryFile(const QString& filePath) {
     m_queryData.clear();
     m_mirrorList.clear();
     m_otaSize = 0;
+    m_minTarget.clear();
+    m_otaFile.clear();
+    m_otaBranch.clear();
+    m_updateUrl.clear();
+    m_updateChecksum.clear();
+    m_otaChecksum.clear();
+    m_architecture = QString::fromStdString(NutsSelection::architecture(QSysInfo::currentCpuArchitecture().toStdString()));
+    NutsSelection::Metadata raw, selected;
+    for (const QString& key : settings.allKeys())
+        raw[key.toStdString()] = settings.value(key).toString().toStdString();
+    std::string selectionError;
+    if (!NutsSelection::metadataForArchitecture(raw, m_architecture.toStdString(), selected, selectionError)) {
+        Logger::instance().error(QString::fromStdString(selectionError));
+        return false;
+    }
 
     // Collect raw mirror base URLs keyed by MIRROR{n}; assembled after
     // OTAFILE and OTABRANCH are known.
     QStringList mirrorBases;
 
-    for (const QString& key : settings.allKeys()) {
-        QString value = settings.value(key).toString();
+    for (const auto& entry : selected) {
+        const QString key = QString::fromStdString(entry.first);
+        const QString value = QString::fromStdString(entry.second);
         m_queryData[key] = value;
 
         if (key == QStringLiteral("MINTARGET")) {
@@ -346,6 +364,17 @@ bool UpdateManager::applyUpdate() {
 
     Logger::instance().success("All partition safety checks passed");
 
+    const QString kernelRelease = QSysInfo::kernelVersion();
+    const QString kernelVariant = QString::fromStdString(
+        NutsSelection::kernelVariant(m_architecture.toStdString(), kernelRelease.toStdString()));
+    if (!NutsSelection::validTarget(m_architecture.toStdString(), kernelVariant.toStdString())) {
+        Logger::instance().error("Unsupported update architecture or kernel variant.");
+        QFile::remove(lockPath);
+        return false;
+    }
+    Logger::instance().info(QStringLiteral("Preserving kernel target %1/%2 (%3)")
+        .arg(m_architecture, kernelVariant, kernelRelease));
+
     // Detect NVIDIA on the HOST before entering the chroot.
     // The chroot lower layer is a snapshot of the read-only root; it cannot
     // reliably access host kernel state such as /proc/driver/nvidia after
@@ -388,7 +417,7 @@ bool UpdateManager::applyUpdate() {
     const QString paramFile = QStringLiteral("/run/nuts-agent-params.ini");
     QFile::remove(paramFile);  // Remove any stale file from a previous run.
 
-    if (!writeAgentParams(paramFile, hasNvidia, efiDevice)) {
+    if (!writeAgentParams(paramFile, hasNvidia, efiDevice, kernelVariant, kernelRelease)) {
         Logger::instance().error("Failed to write agent parameter file");
         QFile::remove(lockPath);
         return false;
@@ -452,22 +481,27 @@ bool UpdateManager::applyUpdate() {
 // Helper Implementations
 // ----------------------
 
-bool UpdateManager::writeAgentParams(const QString& filePath, bool hasNvidia, const QString& efiDevice) const {
+bool UpdateManager::writeAgentParams(const QString& filePath, bool hasNvidia, const QString& efiDevice,
+                                     const QString& kernelVariant, const QString& kernelRelease) const {
     // Build the URLs that the agent needs.
-    QString varLibUrl = QStringLiteral(
-        "https://raw.githubusercontent.com/Nitrux/storage/master/Other/var-lib-dpkg-%1.tar.xz")
-        .arg(m_minTarget);
+    QString varLibUrl = m_queryData.value(QStringLiteral("VAR_LIB_URL"));
+    if (varLibUrl.isEmpty() && m_architecture == QStringLiteral("amd64"))
+        varLibUrl = QStringLiteral("https://raw.githubusercontent.com/Nitrux/storage/master/Other/var-lib-dpkg-%1.tar.xz").arg(m_minTarget);
 
-    // The dpkg AppImage URL is currently fixed; it can be promoted to a query
-    // file field in a future update so it can be changed without recompiling.
-    const QString dpkgAiUrl = QStringLiteral(
-        "https://raw.githubusercontent.com/Nitrux/storage/master/Other/AppImages/"
-        "dpkg-1.22.21-x86_64.AppImage");
+    QString dpkgAiUrl = m_queryData.value(QStringLiteral("DPKG_AI_URL"));
+    if (dpkgAiUrl.isEmpty() && m_architecture == QStringLiteral("amd64"))
+        dpkgAiUrl = QStringLiteral("https://raw.githubusercontent.com/Nitrux/storage/master/Other/AppImages/dpkg-1.22.21-x86_64.AppImage");
 
     QString baseUrl = Config::instance().componentBaseUrl();
     if (!baseUrl.endsWith(QStringLiteral("/")))
         baseUrl += QStringLiteral("/");
-    const QString ccuUrl = baseUrl + QStringLiteral("nuts-cpp-ccu");
+    QString ccuUrl = m_queryData.value(QStringLiteral("NUTS_CCU_URL"));
+    if (ccuUrl.isEmpty() && m_architecture == QStringLiteral("amd64"))
+        ccuUrl = baseUrl + QStringLiteral("nuts-cpp-ccu");
+    if (dpkgAiUrl.isEmpty() || varLibUrl.isEmpty() || ccuUrl.isEmpty()) {
+        Logger::instance().error("Architecture-specific update artifact URLs are missing.");
+        return false;
+    }
 
     QSettings s(filePath, QSettings::IniFormat);
     s.beginGroup(QStringLiteral("Agent"));
@@ -483,6 +517,9 @@ bool UpdateManager::writeAgentParams(const QString& filePath, bool hasNvidia, co
     s.setValue(QStringLiteral("SQUASHFS_DIR"),        Config::instance().squashfsDir());
     s.setValue(QStringLiteral("EFI_DEVICE"),          efiDevice);
     s.setValue(QStringLiteral("HAS_NVIDIA"),          hasNvidia);
+    s.setValue(QStringLiteral("ARCHITECTURE"),        m_architecture);
+    s.setValue(QStringLiteral("KERNEL_VARIANT"),      kernelVariant);
+    s.setValue(QStringLiteral("KERNEL_RELEASE"),      kernelRelease);
     // Mirrors are pipe-delimited in a single value to keep the INI format simple.
     s.setValue(QStringLiteral("MIRRORS"),             m_mirrorList.join(QStringLiteral("|")));
     s.endGroup();

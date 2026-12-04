@@ -51,6 +51,7 @@ private:
     SystemInterface* m_sysInterface;
 
     QString m_minTarget;
+    QString m_architecture;
     QString m_otaFile;
     QString m_otaBranch;
     QString m_updateUrl;
@@ -64,7 +65,8 @@ private:
     bool checkDiskSpace();
 
     // Write the parameter file for nuts-agent and launch it in a single chroot session.
-    bool writeAgentParams(const QString& filePath, bool hasNvidia, const QString& efiDevice) const;
+    bool writeAgentParams(const QString& filePath, bool hasNvidia, const QString& efiDevice,
+                          const QString& kernelVariant, const QString& kernelRelease) const;
 
     // Parse structured output from nuts-agent, relay progress signals, and
     // return true only when the agent explicitly reports successful completion.

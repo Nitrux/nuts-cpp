@@ -24,7 +24,7 @@ message(STATUS "Host architecture: ${HOST_ARCH}")
 option(USE_X86_64_V3 "Enable x86-64-v3 optimizations (requires AVX2, Haswell/Zen or newer)" ON)
 
 # Apply architecture-specific optimization flags
-if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$" OR HOST_ARCH MATCHES "^(x86_64|amd64|AMD64)$")
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$" AND HOST_ARCH MATCHES "^(x86_64|amd64|AMD64)$")
     if(USE_X86_64_V3)
         set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=x86-64-v3 -mtune=generic -fexceptions")
         set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=x86-64-v3 -mtune=generic")
@@ -35,7 +35,7 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$" OR HOST_ARCH MATCHES 
         set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=x86-64 -mtune=generic")
         message(STATUS "Building with x86-64 baseline (maximum compatibility)")
     endif()
-elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$" OR HOST_ARCH MATCHES "^(aarch64|arm64|ARM64)$")
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=armv8-a -mtune=generic -fexceptions")
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=armv8-a -mtune=generic")
     message(STATUS "Building for ARM64 with ARMv8-A baseline")
@@ -121,6 +121,14 @@ add_definitions(-DGIT_BRANCH="${GIT_BRANCH}")
 
 # Build options
 option(BUILD_TESTING "Build tests" OFF)
+
+if(BUILD_TESTING)
+    enable_testing()
+    add_executable(nuts-update-selection-test tests/update_selection_test.cpp)
+    target_include_directories(nuts-update-selection-test PRIVATE ${CMAKE_SOURCE_DIR}/src/common)
+    set_target_properties(nuts-update-selection-test PROPERTIES AUTOMOC OFF AUTORCC OFF)
+    add_test(NAME nuts-update-selection COMMAND nuts-update-selection-test)
+endif()
 
 # Add subdirectories
 add_subdirectory(src)

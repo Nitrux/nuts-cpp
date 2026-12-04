@@ -20,7 +20,16 @@ We designed the Nitrux Update Tool System utility to update [Nitrux OS](https://
 
 ### Configuration:
 
-The Nitrux Update Tool System reads the `/etc/nuts.conf` file to load certain settings.
+The Nitrux Update Tool System reads the `/etc/nuts.conf` file to load certain settings. See [OTA targets](https://github.com/Nitrux/ota-tooling/blob/HEAD/docs/ota-targets.md) for kernel selection and the planned ARM64 artifact configuration.
+
+### Selection tests
+
+Enable `BUILD_TESTING` for the `nuts-update-selection` test, or run the policy tests independently of Qt:
+
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic -I src/common tests/update_selection_test.cpp -o /tmp/nuts-update-selection-test
+/tmp/nuts-update-selection-test
+```
 
 # Licensing
 

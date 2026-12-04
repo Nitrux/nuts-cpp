@@ -29,6 +29,9 @@ inline QString toQStringArg(char* value)
 // All parameters read from the INI file written by UpdateManager before the agent is launched.
 struct AgentParams {
     QString minTarget;
+    QString architecture;
+    QString kernelVariant;
+    QString kernelRelease;
     QString otaChecksum;
     QString dpkgAppImageUrl;
     QString dpkgAppImageSum;
@@ -73,6 +76,7 @@ private:
 
     // Download the dpkg AppImage, verify, extract, create symlinks.
     bool prepareUpdateTools();
+    bool validateExecutableArchitecture(const QString& path, bool allowScript);
 
     // Download var-lib-dpkg tar, verify, extract to /.
     bool syncPackageData();
