@@ -1,0 +1,33 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nuts-cpp package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: nuts-cpp\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/nuts-cpp/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/gui/main.cpp:41
+msgid "A simple utility to update Nitrux."
+msgstr ""
+
+#: src/gui/main.cpp:46
+msgid "Developer"
+msgstr ""
+
+#: src/gui/main.cpp:39
+msgid "Nitrux Update Tool System"
+msgstr ""
+
+#: src/gui/main.cpp:43
+msgid "© %1 Made by Nitrux | Built with MauiKit"
+msgstr ""

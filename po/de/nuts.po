@@ -1,0 +1,51 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nuts-cpp package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: nuts-cpp\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/nuts-cpp/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: TolkTolk\n"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d80dbcf82254d2a246092b927af7a232ad9dd02979b1190e0b8cb6498b4efb7e",
+# "contextual:6fae7808d00d181f135e1af5efbd27b37562be1c2d505c6df7d0fbca3ccb1375"]]
+#: src/gui/main.cpp:41
+msgid "A simple utility to update Nitrux."
+msgstr "Ein einfaches Tool zur Aktualisierung von Nitrux."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["bc16e42843110a44bae8ed26867bc0d4549f86bb4755a0091ea4bb686cad43e4",
+# "contextual:61726252c4443362f726caf3b6820f4265c36e72f6a7e1d6ef0408cd2651a97f"]]
+#: src/gui/main.cpp:46
+msgid "Developer"
+msgstr "Entwickler"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0d56c2aaa3d65367d66a1d3e85a59252d6d59a301f0ed0eee32332d1feb08fbb",
+# "contextual:ba308505998c3381421188e021cd063d7fc84e62ef1ba47ecbb2f1dec89c6cd2"]]
+#: src/gui/main.cpp:39
+msgid "Nitrux Update Tool System"
+msgstr "Nitrux Update Tool System"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5e1f2c4f29e780191346f97a74a74c02ef7745a384e1baa1d3b4a2b9c9e7b2ea",
+# "contextual:6211ab822cfd6dd107973321b135276ac3efbfb7fa26a1ce3e972cb77a16d6c6"]]
+#: src/gui/main.cpp:43
+msgid "© %1 Made by Nitrux | Built with MauiKit"
+msgstr "© %1 Hergestellt von Nitrux | Erbaut mit MauiKit"
