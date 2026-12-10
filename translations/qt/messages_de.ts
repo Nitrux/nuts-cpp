@@ -5,151 +5,151 @@
         <message>
             <source>Nitrux Update Tool System</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0d56c2aaa3d65367d66a1d3e85a59252d6d59a301f0ed0eee32332d1feb08fbb", "contextual:1efcd6df2278fc691728172e58fb0b79c5dba2451948495bd7b7eb79405ee352"]]</translatorcomment>
+TolkTolk records: [["0d56c2aaa3d65367d66a1d3e85a59252d6d59a301f0ed0eee32332d1feb08fbb", "contextual:d8153cfa55773efb31c2d9bd1bea22856073dd6e3d369fb310d779bf903d7e31"]]</translatorcomment>
             <translation>Nitrux Update Tool System</translation>
         </message>
         <message>
             <source>Update System</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["aaa8351f904a50d46f232345284770aa8a13927bab7e96b046bb8333576ca302", "contextual:8a35b2bf740e5354f9b9fa0b4670e1eb6423ffaf54f444d632b2dadc7341ecbc"]]</translatorcomment>
+TolkTolk records: [["aaa8351f904a50d46f232345284770aa8a13927bab7e96b046bb8333576ca302", "contextual:6aee3a7d7c9359f19c20777586d5dec180ae81f413f3059033f9090dad11f826"]]</translatorcomment>
             <translation>System aktualisieren</translation>
         </message>
         <message>
             <source>Rescue (Debug Mode)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f0bd38377bf9a2c73bdb2b41bcb4532c7e0a7b5f5accb0975d26e2833d2ed598", "contextual:31a97ce6c0215124fb525f9da21a8e3282cb9cbafd39d4e514d2e8dd508d3ba3"]]</translatorcomment>
-            <translation>Rettung (Debug-Modus)</translation>
+TolkTolk records: [["584063a1f0797b5a4fff4991c7d2e71f3b8159e87875445c6b9b55cae268f8f9", "contextual:e08f42882c6932492a26877e82cd2c4a7bd633a111c69360692d431ae26717d3"]]</translatorcomment>
+            <translation>Rettung (Entwicklungsumgebung)</translation>
         </message>
         <message>
             <source>Rescue</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d00e7993973938ebd4a45424351dde71ace6b065a8b19c9743e86e82d0871eb1", "contextual:dde9ecd93aab5335398413e18c7020d8dbf71a0472cad23105e6bdfec160c32f"]]</translatorcomment>
+TolkTolk records: [["d00e7993973938ebd4a45424351dde71ace6b065a8b19c9743e86e82d0871eb1", "contextual:861660261e056af43f8d5cfaad96d05dfdc3ac417f2e91676d2da06f1ed03cf0"]]</translatorcomment>
             <translation>Rettung</translation>
         </message>
         <message>
             <source>Rescue (only available in Live session)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9298d7d7a0443baecd64d5dc6193cb7cc0c259b4db98c67148c16b9317c1815f", "contextual:dde9ecd93aab5335398413e18c7020d8dbf71a0472cad23105e6bdfec160c32f"]]</translatorcomment>
-            <translation>Rettung (nur in Live-Sitzungen verfügbar)</translation>
+TolkTolk records: [["815b1284d9c70f3091cddd2b86bd1a74e91bfed9c286457f756f703882d725cf", "contextual:861660261e056af43f8d5cfaad96d05dfdc3ac417f2e91676d2da06f1ed03cf0"]]</translatorcomment>
+            <translation>Rettung (nur in der Live-Sitzung verfügbar)</translation>
         </message>
         <message>
             <source>Check for Updates</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["05e1f05308c1d8f989f20187f776ee3f0faece0fe1ec8800ec9d4de7f937e291", "contextual:08d2446266f01f4c8c74234643839dd327165b8df71878660cd0d7a59f0305e3"]]</translatorcomment>
+TolkTolk records: [["05e1f05308c1d8f989f20187f776ee3f0faece0fe1ec8800ec9d4de7f937e291", "contextual:da712f0759eac624d7e13549e5378560fd8ef8bb14fc4fb55f76f759a6e1deb8"]]</translatorcomment>
             <translation>Aktualisierungen überprüfen</translation>
         </message>
         <message>
             <source>About</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b7defbf9cff089f6d915b75d10301b31720c03d65461d73f4f95edd68560b8fe", "contextual:32740b5f2fa3441488d899968fdda688618a710875193766a6535229fc927b7e"]]</translatorcomment>
-            <translation>Über uns</translation>
+TolkTolk records: [["0d98e46f3c97b2b20a21c2101cf03d0166b50a5e58d41772a1f58df7bfdce6a5", "contextual:f07c852f49b6718baa997e155d26b502a0d6dc7ac0428bb8f332c777888f3d73"]]</translatorcomment>
+            <translation>Über Nitrux</translation>
         </message>
         <message>
             <source>Quit</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["60935a92d7da7cd1ef8cfca61330e94d3baeaccbcda25a6198b41e8644001696", "contextual:cdea8a771833f1bfc6cc0a10a1dcbbcddf8513b90e2d1aa4d636b5ed5820b406"]]</translatorcomment>
+TolkTolk records: [["60935a92d7da7cd1ef8cfca61330e94d3baeaccbcda25a6198b41e8644001696", "contextual:3186cad585624e804b2773932300fc9b22d2c106061d65abe96a0c7d2233aee1"]]</translatorcomment>
             <translation>Beenden</translation>
         </message>
         <message>
             <source>System Status</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8d5cb1ee2270b0262d135a8bbdc65e8abc4ddec7613d8cfb00dcd0ba2503b3a9", "contextual:e0f4afdac2f7b069f3fbcba480b8dbda9bdb38599b1ddb3ad5ff0e60e108d7b4"]]</translatorcomment>
+TolkTolk records: [["8d5cb1ee2270b0262d135a8bbdc65e8abc4ddec7613d8cfb00dcd0ba2503b3a9", "contextual:420a17ef1ad5f4cb8d266ad2d38ac18b922afcd73ee488257c4a8aa2a2c67b53"]]</translatorcomment>
             <translation>Systemstatus</translation>
         </message>
         <message>
             <source>Current system information and update status.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6d7f406f0f94468095b9cbf8fbaba5d0a306aec69520ec7958368d5acc29eb90", "contextual:7a2cb96a033697f821a385426ce06a4ac2ff18e326936eb3d1fa9f560aa4c30d"]]</translatorcomment>
+TolkTolk records: [["6d7f406f0f94468095b9cbf8fbaba5d0a306aec69520ec7958368d5acc29eb90", "contextual:09f7c71e62bf81bd9c0f0b8dd8b6c6072550db0abaaccb59898cec796f6a97b4"]]</translatorcomment>
             <translation>Aktuelle Systeminformationen und Update-Zustand.</translation>
         </message>
         <message>
             <source>Operation Progress</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f4835d955729d1d91ac70ec272581552aab836db6bf4d81398024a087adc0ccd", "contextual:3f3425cc879ba31701c52da8f41c740491d6f4f100bab394388473a720daee5a"]]</translatorcomment>
-            <translation>Fortschritt der aktuellen Update- oder Wiederherstellungsoperation.</translation>
+TolkTolk records: [["8eba1d772d49b4720f2f19ad2fd83377292a19cd0f73a3d190115ff71fed6e25", "contextual:fcd423e826695280976eca450236d8a3935374056ea17c24c53de61003f8eee5"]]</translatorcomment>
+            <translation>Voranschritt der Operation</translation>
         </message>
         <message>
             <source>Track the current update or rescue operation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["85ed87297b5dc9e7d01c48eb2183fe9b0542e182170496da246ac5e77a87fdc5", "contextual:ddb9f2f1391b8d1c8298a0c34edc8f9f47790b4248d619604f33065111d3424b"]]</translatorcomment>
-            <translation>Verfolgen Sie die aktuelle Update- oder Wiederherstellungsoperation.</translation>
+TolkTolk records: [["016d953ca14fa44c403a46a590a4b82fc32b96fe55f3f6eaeb8d6f21a4a6f9e9", "contextual:b924b35b228f53fa4b1d0773b0ad9cf6c8b95a79b24b4b712f1667d9988b0e50"]]</translatorcomment>
+            <translation>Verfolgen Sie die aktuelle Aktualisierungs- oder Wiederherstellungsoperation.</translation>
         </message>
         <message>
             <source>Distribution</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d0e6e9654d0fc54c6759c2cce1280fa75ac569f6e13a2d48cdb01cb66428788a", "contextual:c21d5d4e563f5870a2f6af14e98c1f8766f0879b539f149b87575e1f226a5483"]]</translatorcomment>
-            <translation>Verbreitungssystem.</translation>
+TolkTolk records: [["a89143809b72915c0e1b087a3d7e8fd7668bf375be89d0578db4bf5ae4be77d2", "contextual:1f250a18d31817aacd94c68114588df3dcd31e7749033526e0c4060d0596ceb8"]]</translatorcomment>
+            <translation>Vertriebsversion</translation>
         </message>
         <message>
             <source>Unknown</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f12629693d4481de6e3a99a9db05d9bfa7ac23e626bbdb36f1c46b50e7dfcf1a", "contextual:b36865da65d2e9667ebc3dbf2809b2992a673163e0b4f7f963f970f8a878e840"]]</translatorcomment>
-            <translation>Unbekannt.</translation>
+TolkTolk records: [["276ffa1fb4f970104fc7873c371e0af2c6b10b8375e7104b6ca3708c487163f0", "contextual:4a6c4b3eaad0d32eea9f20b9e3d9c4171e17da0d88cabada7be54a85a54dc894"]]</translatorcomment>
+            <translation>Unbekannt</translation>
         </message>
         <message>
             <source>Status</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bf343e24ce236f76c7c84bee6d976be39d5a03d9d454afa24dea398c60db37b7", "contextual:6452b712be5065691ed149912c2ec11719371910232e0f31ef6816be7c710078"]]</translatorcomment>
-            <translation>Zustand.</translation>
+TolkTolk records: [["920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355", "contextual:fca26dcae4b62b624ff9d16d35649325587d188c138ab41069e0da076ced9bdc"]]</translatorcomment>
+            <translation>Status</translation>
         </message>
         <message>
             <source>Ready to update</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6b6b5f8388f4b1ce4d9e1817cf9c38ea620d08fbc2fea4455e5743b0fc5bdba9", "contextual:0521be7025856dd0cf90f153ca1f40bde2469e4321e0639450ec03e060dafcab"]]</translatorcomment>
-            <translation>Fertig zum Update.</translation>
+TolkTolk records: [["3ee43fc054fa0a30c19bd80977e3dd3e953e680bdd16c728a26e919248222618", "contextual:07707d330a4301ccdd164c366b0e96b49138cc76ea85c0245438828247f9f579"]]</translatorcomment>
+            <translation>Fertig zum Update</translation>
         </message>
         <message>
             <source>No Updates Available</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c69e9e39a84bedee1ef53d452192990a92c7242555a95ef7c5ad54635a48be17", "contextual:27a3ec44c37b4c3d6840b1b9434c679569032b3faf8fb6fb6ede9a57ee6fce0f"]]</translatorcomment>
-            <translation>Keine Updates verfügbar.</translation>
+TolkTolk records: [["866b2938f0061142f5a60f407b450a028818f57ff500121f9b26433acace0799", "contextual:39134a1a9f59df83f67f852dad6ee42515e9b6464b0e777af00696d19ffc0119"]]</translatorcomment>
+            <translation>Keine Updates verfügbar</translation>
         </message>
         <message>
             <source>Helper Disconnected</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c4c7bc5ca76565d7bf9b05590a2e524e704b4abe552e657a1870286016dac588", "contextual:3d7fb544bf27be1ae77d549c9cde3b5f4f2a91f0895f0b9358c6db8e933a597b"]]</translatorcomment>
-            <translation>Hilfsdienst ist nicht verfügbar</translation>
+TolkTolk records: [["102ae33c4cac949cd03624ca8874bddcde3c27ce30bba2a622c835316fb851cd", "contextual:9bdab2a982b07638dc357fc01467e3d97d41d56771edf1a9ad024ff6420f3c70"]]</translatorcomment>
+            <translation>Hilfsdienst ist nicht verfügbar.</translation>
         </message>
         <message>
             <source>Your system is up to date.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8f8c47dad1697b0872c292e6b1a1d513c5405e71df107051daabc129fdcea7af", "contextual:0b19e951393784719ad48f732e40512064355ac77fe8b79e40060f7763c3e78d"]]</translatorcomment>
+TolkTolk records: [["8f8c47dad1697b0872c292e6b1a1d513c5405e71df107051daabc129fdcea7af", "contextual:00cb736fab78b4bf79329c94e0cf34770e2772fe52af3c81549e6893c4a2288f"]]</translatorcomment>
             <translation>Ihr System ist auf dem neuesten Stand.</translation>
         </message>
         <message>
             <source>The update helper service is not running.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["10e994a2105e093404896c4b5d241567ab1f40ead8f755acf9f334fabeae6a2e", "contextual:e1c763d5a05846c7fae57553ce235dfb07cc6597979505a7ade71da7e4cd0445"]]</translatorcomment>
+TolkTolk records: [["10e994a2105e093404896c4b5d241567ab1f40ead8f755acf9f334fabeae6a2e", "contextual:c380d8f7d3a818bd2eadb3e6bed14b25bc8a7f1df9530f2dd8bd877462b1dddf"]]</translatorcomment>
             <translation>Der Update-Hilfsdienst ist nicht aktiv.</translation>
         </message>
         <message>
             <source>Software Update</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8c8315f377b8bc4e972b5b4069374eac4d9b19c24dbccff519a6d13639081d63", "contextual:ab06312c0fb21105ac059d2408b89e861540920001a4e7823e0b1ab5c76d4600"]]</translatorcomment>
+TolkTolk records: [["8c8315f377b8bc4e972b5b4069374eac4d9b19c24dbccff519a6d13639081d63", "contextual:a2c64d3b21f7909afb280986adf74d007921e65b9a53c4bfbcb87e235031945b"]]</translatorcomment>
             <translation>Softwareaktualisierung</translation>
         </message>
         <message>
             <source>A new system update is available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0b97181a9d38372abbeb1338153744f32552b994add47df4c8182400291a6599", "contextual:45c2998ac3e887929123076ca7514a3535a010ed6d4a41c449ff67fe7d51cca3"]]</translatorcomment>
-            <translation>Es steht eine neue Systemaktualisierung zur Verfügung.</translation>
+TolkTolk records: [["3a5d12c8858f1cc44810af72a15e9eb7fc701b4c431ef031b395539d507d9726", "contextual:889ca6b90b52af2e6c93e53b26fadaff0a3eb5cd6e6d466c5c07301fa03e4f05"]]</translatorcomment>
+            <translation>Eine neue Systemaktualisierung ist verfügbar.</translation>
         </message>
         <message>
             <source>Nitrux </source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f337c3a4beb49eb5c5f35503ed8dfe33d061aa2b875c9c1de5dfd89d69690238", "contextual:157987e683000c9bdb90a8a5319c4a89e170e3037afcd67554274168a29703e0"]]</translatorcomment>
+TolkTolk records: [["f337c3a4beb49eb5c5f35503ed8dfe33d061aa2b875c9c1de5dfd89d69690238", "contextual:d2040dfac1b7c61cfcf47e292694360923a78e7ee5c34ad27dd7dba495166b7b"]]</translatorcomment>
             <translation>Nitrux</translation>
         </message>
         <message>
             <source>Update</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["96bf0098166f6c3ee6ba53efd62eef89ed686741de9f9f934ad51cfffe849abe", "contextual:449e0a3bb7a5cc22911456ac52381de9bdeb5b8c04bc924366424b94e2c1f8db"]]</translatorcomment>
+TolkTolk records: [["96bf0098166f6c3ee6ba53efd62eef89ed686741de9f9f934ad51cfffe849abe", "contextual:2a528c1935496668d39d303c16846b5d09152a7d5d4dc9ee48b9dfcbdd03dbeb"]]</translatorcomment>
             <translation>Aktualisieren</translation>
         </message>
         <message>
             <source>System Update</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9e7e8e93000f47b119be8039a27b9209610677b43f73c1e34e1747a2d6300e7e", "contextual:85f18e839c02286932b28d059a1d20e17304f1ef4a986cec7e1cb4fe28275858"]]</translatorcomment>
+TolkTolk records: [["9e7e8e93000f47b119be8039a27b9209610677b43f73c1e34e1747a2d6300e7e", "contextual:3f9810fcfa429167e195dd2b1f14f5bda5303237e4f4815562f31a5c6ae25fe1"]]</translatorcomment>
             <translation>Systemaktualisierung</translation>
         </message>
         <message>
@@ -157,8 +157,8 @@ TolkTolk records: [["9e7e8e93000f47b119be8039a27b9209610677b43f73c1e34e1747a2d63
 
 Continue?</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c44103ca1da45dfc9c81e0b04894f0754aa1caf94a3cfe38e0c87c4777046265", "contextual:f568fc5f6426641419e117dbe1fb3acec32995f2df9ca7cedadc2e788af0f314"]]</translatorcomment>
-            <translation>Nach der Aktualisierung wird Nitrux automatisch neu gestartet. Speichern Sie alle Ihre Arbeiten, bevor Sie fortfahren.
+TolkTolk records: [["00ea92080d7fcc3313372675ac8f9401147cc3d95b67fda8706ee27a4e867ee5", "contextual:df93de11430ec6fe0efc5f66b9295bf4d7e6931a88faf359d3c235fa500c57a0"]]</translatorcomment>
+            <translation>Nach der Aktualisierung wird Nitrux automatisch neu gestartet. Speichern Sie alle Ihre Arbeit, bevor Sie fortfahren.
 
 Fortschreiten?</translation>
         </message>
@@ -167,7 +167,7 @@ Fortschreiten?</translation>
 
 Continue?</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ac5e9e88d5953c9e284f8bc048400585e3b0de767a802c7f3cd3463346aea2f4", "contextual:93216847fbd4df6af69a193f8e4d6d6e24bb46c73869c1a6ab911333d8b53e5e"]]</translatorcomment>
+TolkTolk records: [["ac5e9e88d5953c9e284f8bc048400585e3b0de767a802c7f3cd3463346aea2f4", "contextual:766ce0544c1ff63b86729915859cd67937c1cad33f20e4760dfa728dcf2fee64"]]</translatorcomment>
             <translation>Nitrux wird nach der Aktualisierung automatisch neu gestartet. Speichern Sie alle Ihre Arbeiten, bevor Sie fortfahren.
 
 Fortschreiten?</translation>
@@ -175,15 +175,15 @@ Fortschreiten?</translation>
         <message>
             <source>System Rescue</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["38f6d55f6b81452ce895244ec499b4b0513a43e0c8a8e87a017e319b9f8c2422", "contextual:89fed0871161ce85f79dca08f8638d01a06bd7feea5eaa967b36f8f53b9acb16"]]</translatorcomment>
-            <translation>Systemwiederherstellung</translation>
+TolkTolk records: [["6df16afc454483ea27346f412a8a876736f55d62dbcf9269f567ef53ed472a70", "contextual:5ea4c90aa1105fe5fdb5b07b644178b79888a289ea346712b4004520e1d16d91"]]</translatorcomment>
+            <translation>Systemrettung</translation>
         </message>
         <message>
             <source>[DEBUG]: Rescuing will restore the backup of the XFS root partition.
 
 Continue?</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5cca1f6cc3cf8d44f2a9c8d56cc8b84b8c9e5e3008fe4b7fafcf24d3fcb398fb", "contextual:501fb24612710a260e7fbaab6f59599d2612884109180b8b2ac9905040fd5b6b"]]</translatorcomment>
+TolkTolk records: [["5cca1f6cc3cf8d44f2a9c8d56cc8b84b8c9e5e3008fe4b7fafcf24d3fcb398fb", "contextual:6a228f56b010e5df7eea5d0e7f2ba0e081651853d6fd59e7521aa4089a44a8d4"]]</translatorcomment>
             <translation>Bei der Wiederherstellung wird die Sicherung der XFS-Root-Partition wiederhergestellt.
 
 Fahren Sie fort?</translation>
@@ -193,7 +193,7 @@ Fahren Sie fort?</translation>
 
 Continue?</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6af38ac7b5775d0a2e47388f03cfb5b0318906c98b07e284156ddf4010791fde", "contextual:80b55f48dae0148aa6d93efc52c8efa1fe296f41da146ba59201e5140a73c6f4"]]</translatorcomment>
+TolkTolk records: [["6af38ac7b5775d0a2e47388f03cfb5b0318906c98b07e284156ddf4010791fde", "contextual:dfb5f1ffce31bb07810baa4bb63814dad7f66f237d70d3300c2bdd143bcd9977"]]</translatorcomment>
             <translation>Die Wiederherstellung wird die Sicherung der XFS-Root-Partition wiederherstellen.
 
 Fahren Sie fort?</translation>
@@ -201,19 +201,19 @@ Fahren Sie fort?</translation>
         <message>
             <source>Success</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["21529bef17c8704c2088f5e3afb39088380e0da9ac345b9e64a5192888912c9a", "contextual:ca52f0165d40126e222cc6adb8def67473ad38602f75f64b09561b3785d0d7f6"]]</translatorcomment>
-            <translation>Erfolgreich</translation>
+TolkTolk records: [["e471390c7bd789a2ee94ae1232e2a1c6c789674cd051f305149d2c2fe986a975", "contextual:0881ae1590effef901cd33cbabedb49fdadfa39386028a736c23251d0d3713e4"]]</translatorcomment>
+            <translation>Erfolgt</translation>
         </message>
         <message>
             <source>Completed</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["38ee859a969e3aa49e7624010a180bf81cd22b78aabfa05932614b6b21604ba1", "contextual:a10bffe8f861b60a4d238a84066cab58ceaca6f4e5131359691bf5a7179dae42"]]</translatorcomment>
+TolkTolk records: [["38ee859a969e3aa49e7624010a180bf81cd22b78aabfa05932614b6b21604ba1", "contextual:c6e1bf8fed74672e91630702cdf11b1573349daebc1e2a5ffca6f543cbd2a9d6"]]</translatorcomment>
             <translation>Abgeschlossen</translation>
         </message>
         <message>
             <source>Error</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f6cc01cb7edbf0a8cf6e5cccee775d1a622ea3778333031685dc79d62c157e91", "contextual:2e8e3197761ad3d8fa9ed579b6c6305eec3633163be98150b4c740cac1cf7c01"]]</translatorcomment>
+TolkTolk records: [["f6cc01cb7edbf0a8cf6e5cccee775d1a622ea3778333031685dc79d62c157e91", "contextual:53474dacc52aacd72fb28d6a57640814610ac2c361e473833fa798cf5b8e128f"]]</translatorcomment>
             <translation>Fehler</translation>
         </message>
     </context>

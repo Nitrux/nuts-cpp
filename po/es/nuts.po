@@ -20,13 +20,16 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d0fe569eb49f0da7967bc02d0a6de0bcf4da96fafc78b1890894015d8ef27b55",
-# "contextual:0a71df4e0f9e49bb79367f0cec6f89edce0a47bd2ad1d211249a7f848ac8a168"]]
+# [["9e9c91a1419ecf6e7c173fe4ac6631a8eeaabbf498fda02593f1d6460ad9bc9a",
+# "contextual:08973304a5310773f65b5519329d27527f802a43ba94499f008a4e6f688121f4"]]
 #: src/gui/main.cpp:41
 msgid "A simple utility to update Nitrux."
-msgstr "Una sencilla utilidad para actualizar Nitrux."
+msgstr "Una utilidad sencilla para actualizar Nitrux."
 
 # Machine translated by TolkTolk.
+# TolkTolk records:
+# [["38ba62181ce544cd744c0dc11ac38140df75649f877cf1096fcc14991c7f9ed3",
+# "contextual:3d68dcab7b3912c9058caf23f737c620e6ef6c8f5cd794397b789be51c9a6bd0"]]
 #: src/gui/main.cpp:46
 msgid "Developer"
 msgstr "Desarrollador"
@@ -34,7 +37,7 @@ msgstr "Desarrollador"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0d56c2aaa3d65367d66a1d3e85a59252d6d59a301f0ed0eee32332d1feb08fbb",
-# "contextual:8fb2c931c82d3ea20748fb359c58bb4b5e898ffdd9d3acf04124ea2b6c17f0fc"]]
+# "contextual:4218e57a69c6b966e6d5af2698a5c8eb00356f011b90d12c449e58f45020d1cb"]]
 #: src/gui/main.cpp:39
 msgid "Nitrux Update Tool System"
 msgstr "Nitrux Update Tool System"

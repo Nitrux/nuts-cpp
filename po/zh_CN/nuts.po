@@ -21,7 +21,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["c764f17ad469b24e94865e00d799dc22b92cd3b4c6a5d337bbf500ed7c4c164f",
-# "contextual:fccf1705bae6f092db1fc5ba75405486039171f5d298c994715820bc4a3b8f91"]]
+# "contextual:7af4031d2465b8523e959d5a1c6eb6b07b9c8571d6636175f980ec0b2adffe14"]]
 #: src/gui/main.cpp:41
 msgid "A simple utility to update Nitrux."
 msgstr "一个用于更新Nitrux的简单工具。"
@@ -29,7 +29,7 @@ msgstr "一个用于更新Nitrux的简单工具。"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["38084d301e3f1a31f3d1b97e95454b22615eeb3fd9d79713a8a3e64099d24f9e",
-# "contextual:138fdd712f3f99aec53166311f38b3311fcb8cf575782cc872d8e9f2c54b044b"]]
+# "contextual:b5632bc186e9081fa9c57bec170b33d88a926f0583312559ee067b426ad75d20"]]
 #: src/gui/main.cpp:46
 msgid "Developer"
 msgstr "开发者"
@@ -37,15 +37,15 @@ msgstr "开发者"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0d56c2aaa3d65367d66a1d3e85a59252d6d59a301f0ed0eee32332d1feb08fbb",
-# "contextual:6a4bfbb16c8b1e5e475e66fa7016361afb3ada824b1d14b0e7fde9d92aa63854"]]
+# "contextual:501d85ed11ac1dcaa5aaedb11039d069a90627000f88ca0fad24a1fb9eceff32"]]
 #: src/gui/main.cpp:39
 msgid "Nitrux Update Tool System"
 msgstr "Nitrux Update Tool System"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a880054b62857dc38a3d7e3d42e99a51886f9368f4c9cd2177b3f933934d99e1",
-# "contextual:9f769c3cf83f2c18c63c730f4e2996a76ae5c2be21e60f77bb856402e4829091"]]
+# [["9c9e257ab14b68edb43144a28270f56c8cded8aee2b4573554149e4a1e22e9b9",
+# "contextual:daa2594777b120bbe6d1bb7fe03a9a8580fd6c9b122848c7bf5c454d40a1262f"]]
 #: src/gui/main.cpp:43
 msgid "© %1 Made by Nitrux | Built with MauiKit"
-msgstr "© %1 Nitrux制作 | 使用MauiKit构建"
+msgstr "© %1 由 Nitrux 开发 | 使用 MauiKit 构建"
