@@ -46,3 +46,7 @@ msgstr "Nitrux Update Tool System"
 #: src/gui/main.cpp:43
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr "© %1 Hecho por Nitrux | Construido con MauiKit"
+
+#: src/gui/main.qml:487
+msgid "Failed to download update information"
+msgstr "No se pudo descargar la información de actualización"

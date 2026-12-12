@@ -483,7 +483,9 @@ Maui.ApplicationWindow {
         }
         property string errorMessage: ""
         title: qsTr("Error")
-        message: errorMessage
+        message: errorMessage === "Failed to download update information"
+                 ? i18n("Failed to download update information")
+                 : errorMessage
         standardButtons: Dialog.Ok
         Component.onCompleted: standardButton(Dialog.Ok).Maui.Controls.status = Maui.Controls.Normal
     }

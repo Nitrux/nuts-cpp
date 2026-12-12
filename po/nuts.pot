@@ -31,3 +31,7 @@ msgstr ""
 #: src/gui/main.cpp:43
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr ""
+
+#: src/gui/main.qml:487
+msgid "Failed to download update information"
+msgstr ""
