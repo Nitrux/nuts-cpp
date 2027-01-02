@@ -101,6 +101,12 @@ bool SystemInterface::executeCommand(const char* program, const QStringList& arg
 
 bool SystemInterface::executeCommand(const QString& program, const QStringList& arguments,
                                      QString& output, QString& error, int timeout) {
+    QProcess::ProcessError processError;
+    return runCommand(program, arguments, output, error, processError, timeout);
+}
+
+bool SystemInterface::runCommand(const QString& program, const QStringList& arguments, QString& output,
+                                 QString& error, QProcess::ProcessError& processError, int timeout) {
     // Log the full command being run for troubleshooting
     QString cmdLine = program + (arguments.isEmpty() ? QString() : QStringLiteral(" ") + arguments.join(QStringLiteral(" ")));
     Logger::instance().debug(QStringLiteral("EXEC: ") + cmdLine);
@@ -109,15 +115,20 @@ bool SystemInterface::executeCommand(const QString& program, const QStringList& 
     process.start(program, arguments);
 
     if (!process.waitForFinished(timeout)) {
-        error = QStringLiteral("Command timed out");
-        process.kill();
-        Logger::instance().debug(QStringLiteral("EXEC TIMEOUT: ") + cmdLine);
+        processError = process.error();
+        error = processError == QProcess::Timedout ? QStringLiteral("Command timed out") : process.errorString();
+        if (process.state() != QProcess::NotRunning) {
+            process.kill();
+            process.waitForFinished();
+        }
+        Logger::instance().debug(cmdLine + QStringLiteral(": ") + error);
         return false;
     }
 
     output = QString::fromUtf8(process.readAllStandardOutput());
     error = QString::fromUtf8(process.readAllStandardError());
 
+    processError = process.error();
     int exitCode = process.exitCode();
     if (!output.trimmed().isEmpty())
         Logger::instance().debug(QStringLiteral("STDOUT: ") + output.trimmed());
@@ -125,7 +136,7 @@ bool SystemInterface::executeCommand(const QString& program, const QStringList& 
         Logger::instance().debug(QStringLiteral("STDERR: ") + error.trimmed());
     Logger::instance().debug(QStringLiteral("EXIT(%1): %2").arg(exitCode).arg(cmdLine));
 
-    return exitCode == 0;
+    return process.exitStatus() == QProcess::NormalExit && exitCode == 0;
 }
 
 SystemInfo SystemInterface::getSystemInfo() {
@@ -552,9 +563,16 @@ bool SystemInterface::verifyChecksum(const QString& filePath, const QString& exp
 }
 
 bool SystemInterface::verifyGPGSignature(const QString& dataFile, const QString& signatureFile) {
+    QString failure;
+    return verifyGPGSignature(dataFile, signatureFile, failure);
+}
+
+bool SystemInterface::verifyGPGSignature(const QString& dataFile, const QString& signatureFile, QString& failure) {
+    failure.clear();
     const QString publicKeyRing = QStringLiteral("/usr/share/nuts/keys/nitrux-updates.gpg");
 
     if (!QFile::exists(publicKeyRing)) {
+        failure = QStringLiteral("Update keyring not found");
         Logger::instance().error(QStringLiteral("CRITICAL: Public keyring not found at ") + publicKeyRing);
         Logger::instance().error("Cannot verify update authenticity without the public key.");
         return false;
@@ -563,16 +581,26 @@ bool SystemInterface::verifyGPGSignature(const QString& dataFile, const QString&
     QString program = QStringLiteral("/usr/bin/gpgv");
     
     QStringList args;
-    args << QStringLiteral("--keyring") << publicKeyRing
+    args << QStringLiteral("--status-fd") << QStringLiteral("1")
+         << QStringLiteral("--keyring") << publicKeyRing
          << signatureFile
          << dataFile;
 
     QString output, error;
-    bool result = executeCommand(program, args, output, error);
+    QProcess::ProcessError processError;
+    bool result = runCommand(program, args, output, error, processError);
 
     if (result) {
         Logger::instance().success(QStringLiteral("GPG signature verified successfully for ") + QFileInfo(dataFile).fileName());
     } else {
+        if (processError == QProcess::FailedToStart)
+            failure = QStringLiteral("Failed to start gpgv");
+        else if (processError == QProcess::Timedout)
+            failure = QStringLiteral("Update signature verification timed out");
+        else if (output.contains(QStringLiteral("[GNUPG:] BADSIG ")))
+            failure = QStringLiteral("Invalid update signature");
+        else
+            failure = QStringLiteral("Failed to verify the update signature");
         Logger::instance().error("SECURITY ALERT: GPG signature verification FAILED");
         Logger::instance().error(QStringLiteral("GPGv Output: ") + error);
     }

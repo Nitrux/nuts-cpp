@@ -39,6 +39,7 @@ $APT_COMMAND install -y --no-install-recommends \
     devscripts \
     equivs \
     gettext \
+    gpgv \
     gnupg2 \
     libkf6coreaddons-dev \
     libkf6i18n-dev \

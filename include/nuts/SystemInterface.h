@@ -54,6 +54,7 @@ public:
 
     // NEW: Security Verification
     bool verifyGPGSignature(const QString& dataFile, const QString& signatureFile);
+    bool verifyGPGSignature(const QString& dataFile, const QString& signatureFile, QString& failure);
 
     qint64 getRemoteFileSize(const QString& url);
     int testMirrorLatency(const QString& url, int timeout = 5000);
@@ -88,6 +89,8 @@ Q_SIGNALS:
     void commandOutput(const QString& output);
 
 private:
+    bool runCommand(const QString& program, const QStringList& arguments, QString& output,
+                    QString& error, QProcess::ProcessError& processError, int timeout = 120000);
     bool executeCommandAsync(const QString& program, const QStringList& arguments,
                             std::function<void(QProcess*)> callback);
 

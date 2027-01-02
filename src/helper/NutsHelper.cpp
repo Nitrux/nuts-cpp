@@ -206,8 +206,9 @@ void NutsHelper::handleUpdateOperation() {
     // Download query file
     emitProgress(OperationStatus::DownloadingUpdate, 10, QStringLiteral("Checking for updates"));
 
-    if (!m_updateManager->downloadQueryFile(Config::instance().branch())) {
-        emitOperationFailed(QStringLiteral("Failed to download update information"));
+    QString queryError;
+    if (!m_updateManager->downloadQueryFile(Config::instance().branch(), queryError)) {
+        emitOperationFailed(queryError);
         return;
     }
 
@@ -580,9 +581,10 @@ QVariantMap NutsHelper::CheckForUpdates() {
     result[QStringLiteral("currentVersion")] = sysInfo.version;
 
     // Download and parse query file
-    if (!m_updateManager->downloadQueryFile(Config::instance().branch())) {
+    QString queryError;
+    if (!m_updateManager->downloadQueryFile(Config::instance().branch(), queryError)) {
         result[QStringLiteral("available")] = false;
-        result[QStringLiteral("error")] = QStringLiteral("Failed to download update information");
+        result[QStringLiteral("error")] = queryError;
         return result;
     }
 

@@ -42,7 +42,7 @@ Priority: optional
 Architecture: ${TARGET_ARCH}
 Maintainer: uri_herrera@nxos.org
 Provides: nuts-cpp
-Depends: libqt6concurrent6,libqt6network6,libc6,libqt6core6t64,libqt6dbus6,libqt6quick6,libqt6qml6,qml6-module-qtquick,qml6-module-qtquick-controls,qml6-module-qtquick-layouts,libkf6coreaddons6,libkf6i18n6,libkf6notifications6,mauikit (>= 4.0.5),polkitd,xfsdump,zstd,axel,wget,nx-overlayroot
+Depends: libqt6concurrent6,libqt6network6,libc6,libqt6core6t64,libqt6dbus6,libqt6quick6,libqt6qml6,qml6-module-qtquick,qml6-module-qtquick-controls,qml6-module-qtquick-layouts,libkf6coreaddons6,libkf6i18n6,libkf6notifications6,mauikit (>= 4.0.5),polkitd,gpgv,xfsdump,zstd,axel,wget,nx-overlayroot
 Description: nuts-cpp
  nuts-cpp
 CONTROL

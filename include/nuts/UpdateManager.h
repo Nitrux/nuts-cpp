@@ -21,6 +21,7 @@ public:
 
     // Update query operations
     bool downloadQueryFile(const QString& branch);
+    bool downloadQueryFile(const QString& branch, QString& failure);
     bool parseQueryFile(const QString& filePath);
     bool isUpdateAvailable(const QString& currentVersion);
 

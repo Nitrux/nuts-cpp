@@ -483,9 +483,20 @@ Maui.ApplicationWindow {
         }
         property string errorMessage: ""
         title: qsTr("Error")
-        message: errorMessage === "Failed to download update information"
-                 ? i18n("Failed to download update information")
-                 : errorMessage
+        message: {
+            switch (errorMessage) {
+            case "Failed to download update information": return i18n("Failed to download update information")
+            case "Update keyring not found": return i18n("Update keyring not found")
+            case "Failed to start gpgv": return i18n("Failed to start gpgv")
+            case "Update signature verification timed out": return i18n("Update signature verification timed out")
+            case "Invalid update signature": return i18n("Invalid update signature")
+            case "Failed to verify the update signature": return i18n("Failed to verify the update signature")
+            case "Failed to create the update cache directory": return i18n("Failed to create the update cache directory")
+            case "Failed to download the update signature": return i18n("Failed to download the update signature")
+            case "Failed to parse update information": return i18n("Failed to parse update information")
+            default: return errorMessage
+            }
+        }
         standardButtons: Dialog.Ok
         Component.onCompleted: standardButton(Dialog.Ok).Maui.Controls.status = Maui.Controls.Normal
     }

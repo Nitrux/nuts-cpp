@@ -21,7 +21,13 @@ UpdateManager::UpdateManager(SystemInterface* sysInterface, QObject* parent)
     , m_sysInterface(sysInterface) {
 }
 
-bool UpdateManager::downloadQueryFile(const QString& /*branch*/) {
+bool UpdateManager::downloadQueryFile(const QString& branch) {
+    QString failure;
+    return downloadQueryFile(branch, failure);
+}
+
+bool UpdateManager::downloadQueryFile(const QString& /*branch*/, QString& failure) {
+    failure.clear();
     QString url = Config::instance().queryFileUrl();
     QString sigUrl = url  + QStringLiteral(".sig");
 
@@ -32,6 +38,7 @@ bool UpdateManager::downloadQueryFile(const QString& /*branch*/) {
     // Ensure secure work directory exists
     if (!m_sysInterface->directoryExists(workDir)) {
         if (!m_sysInterface->createSecureDirectory(workDir)) {
+            failure = QStringLiteral("Failed to create the update cache directory");
             Logger::instance().error("Failed to create secure work directory");
             return false;
         }
@@ -42,19 +49,21 @@ bool UpdateManager::downloadQueryFile(const QString& /*branch*/) {
     QFile::remove(sigDestination);
 
     if (!m_sysInterface->downloadFile(url, destination)) {
+        failure = QStringLiteral("Failed to download update information");
         Logger::instance().error("Failed to download nuts-cpp-query.info");
         return false;
     }
 
     Logger::instance().info("Downloading signature file...");
     if (!m_sysInterface->downloadFile(sigUrl, sigDestination)) {
+        failure = QStringLiteral("Failed to download the update signature");
         Logger::instance().error("Failed to download signature file. Security policy requires a valid signature.");
         QFile::remove(destination);
         return false;
     }
 
     Logger::instance().info("Verifying nuts-cpp-query.info signature...");
-    if (!m_sysInterface->verifyGPGSignature(destination, sigDestination)) {
+    if (!m_sysInterface->verifyGPGSignature(destination, sigDestination, failure)) {
         Logger::instance().error("CRITICAL: Signature verification failed for nuts-cpp-query.info!");
         QFile::remove(destination);
         QFile::remove(sigDestination);
@@ -62,7 +71,11 @@ bool UpdateManager::downloadQueryFile(const QString& /*branch*/) {
     }
 
     Logger::instance().success("Signature verified. Trusted metadata loaded.");
-    return parseQueryFile(destination);
+    if (!parseQueryFile(destination)) {
+        failure = QStringLiteral("Failed to parse update information");
+        return false;
+    }
+    return true;
 }
 
 bool UpdateManager::parseQueryFile(const QString& filePath) {

@@ -50,6 +50,38 @@ msgstr "Nitrux Update Tool System"
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr "© %1 Entwickelt von Nitrux | Erbaut mit MauiKit"
 
-#: src/gui/main.qml:487
+#: src/gui/main.qml:488
 msgid "Failed to download update information"
 msgstr "Die Aktualisierungsinformationen konnten nicht heruntergeladen werden"
+
+#: src/gui/main.qml:489
+msgid "Update keyring not found"
+msgstr "Schlüsselbund für Aktualisierungen nicht gefunden"
+
+#: src/gui/main.qml:490
+msgid "Failed to start gpgv"
+msgstr "gpgv konnte nicht gestartet werden"
+
+#: src/gui/main.qml:491
+msgid "Update signature verification timed out"
+msgstr "Zeitüberschreitung bei der Signaturprüfung der Aktualisierung"
+
+#: src/gui/main.qml:492
+msgid "Invalid update signature"
+msgstr "Ungültige Signatur der Aktualisierung"
+
+#: src/gui/main.qml:493
+msgid "Failed to verify the update signature"
+msgstr "Die Signatur der Aktualisierung konnte nicht überprüft werden"
+
+#: src/gui/main.qml:494
+msgid "Failed to create the update cache directory"
+msgstr "Das Cache-Verzeichnis für Aktualisierungen konnte nicht erstellt werden"
+
+#: src/gui/main.qml:495
+msgid "Failed to download the update signature"
+msgstr "Die Signatur der Aktualisierung konnte nicht heruntergeladen werden"
+
+#: src/gui/main.qml:496
+msgid "Failed to parse update information"
+msgstr "Die Aktualisierungsinformationen konnten nicht ausgewertet werden"

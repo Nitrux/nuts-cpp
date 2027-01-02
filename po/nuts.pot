@@ -32,6 +32,38 @@ msgstr ""
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr ""
 
-#: src/gui/main.qml:487
+#: src/gui/main.qml:488
 msgid "Failed to download update information"
+msgstr ""
+
+#: src/gui/main.qml:489
+msgid "Update keyring not found"
+msgstr ""
+
+#: src/gui/main.qml:490
+msgid "Failed to start gpgv"
+msgstr ""
+
+#: src/gui/main.qml:491
+msgid "Update signature verification timed out"
+msgstr ""
+
+#: src/gui/main.qml:492
+msgid "Invalid update signature"
+msgstr ""
+
+#: src/gui/main.qml:493
+msgid "Failed to verify the update signature"
+msgstr ""
+
+#: src/gui/main.qml:494
+msgid "Failed to create the update cache directory"
+msgstr ""
+
+#: src/gui/main.qml:495
+msgid "Failed to download the update signature"
+msgstr ""
+
+#: src/gui/main.qml:496
+msgid "Failed to parse update information"
 msgstr ""
